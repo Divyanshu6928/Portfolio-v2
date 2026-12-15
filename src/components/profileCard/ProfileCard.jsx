@@ -80,7 +80,7 @@ export default function ProfileCard({
   status = "Available for work",
   primaryCta = { label: "View my work", href: "#experience" },
   secondaryCta = { label: "Get in touch", href: "#contact" },
-  image = "https://images.unsplash.com/photo-1649503116494-b07b8f561c21?q=80&w=1351&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  image = "https://ik.imagekit.io/ozdackfq4/image.png",
 }) {
   const cardRef = useRef(null);
   const [copied, setCopied] = useState(false);
