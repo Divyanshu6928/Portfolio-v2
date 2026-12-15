@@ -75,7 +75,7 @@ function useTypewriter(words) {
 
 export default function ProfileCard({
   name = "Divyanshu Gupta",
-  roles = ["Frontend Developer", "UI Craftsman", "Creative Coder"],
+  roles = ["Full Stack Developer","Product Designer"],
   intro = "I build fast, thoughtful interfaces with a focus on detail, motion and craft.",
   status = "Available for work",
   primaryCta = { label: "View my work", href: "#experience" },
