@@ -1,119 +1,162 @@
+$sans: "DM Sans", system-ui, sans-serif;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes sweep { to { transform: translateX(260%) skewX(-20deg); } }
+
 .site-nav {
   position: fixed;
-  z-index: 1000;
-  top: 0;
-  left: 0;
-  width: 100%;
-  min-height: 92px;
-  padding: 20px clamp(16px, 3vw, 48px);
-  box-sizing: border-box;
-
-  // Transparent until the page has been scrolled
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-bottom: 1px solid transparent;
-
-  display: grid;
-  grid-template-columns: 1fr auto auto;
+  top: 18px;
+  left: 50%;
+  z-index: 50;
+  width: min(1240px, calc(100% - 40px));
+  translate: -50% 0;
+  display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 28px);
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 12px 10px 22px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: $sans;
+  animation: nav-in 0.8s $ease backwards;
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease, top 0.4s $ease;
 
-  color: #f7f2ff;
-  transition:
-    background 0.25s ease,
-    backdrop-filter 0.25s ease,
-    border-color 0.25s ease;
-
+  // after scrolling the bar condenses into a dark glass pill
   &--scrolled {
-    background: rgba(18, 17, 29, 0.55);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom-color: rgba(255, 255, 255, 0.12);
+    top: 12px;
+    background: rgba(14, 10, 40, 0.55);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 40px rgba(6, 4, 24, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
   }
 
   &__brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: inherit;
+    color: #fff;
     text-decoration: none;
-    font: 500 14px "DM Mono", monospace;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 14px rgba(10, 6, 40, 0.6);
   }
 
   &__mark {
-    color: #d3c3fd;
-    font-size: 24px;
+    display: inline-block;
+    font-size: 20px;
+    color: #cdbfff;
+    transition: transform 0.7s $ease, color 0.3s ease;
   }
+  &__brand:hover &__mark { transform: rotate(180deg) scale(1.15); color: #fff; }
 
   &__links {
     display: flex;
     align-items: center;
-    gap: clamp(14px, 2vw, 28px);
+    gap: 6px;
 
     a {
-      color: #f7f2ffcc;
+      position: relative;
+      padding: 9px 16px;
+      color: rgba(255, 255, 255, 0.88);
       text-decoration: none;
-      font: 16px "DM Mono", monospace;
-      transition: color 0.2s ease;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 999px;
+      text-shadow: 0 1px 10px rgba(10, 6, 40, 0.6);
+      transition: color 0.25s ease, background 0.3s ease, transform 0.3s $ease;
+
+      // glowing underline that grows from the centre
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 4px;
+        width: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #b9a6ff, #ff9ccf);
+        box-shadow: 0 0 10px rgba(185, 166, 255, 0.9);
+        transform: translateX(-50%);
+        transition: width 0.35s $ease;
+      }
 
       &:hover,
       &:focus-visible {
-        color: #d3c3fd;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.09);
+        transform: translateY(-1px);
+        outline: none;
+        &::after { width: 36%; }
       }
-    }
-  }
-
-  .resume-button {
-    min-height: 48px;
-    padding: 0 24px;
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    flex: 0 0 auto;
-
-    border-radius: 64px;
-    background: linear-gradient(135deg, #eee8ff 0%, #d3c3fd 100%);
-    box-shadow: inset 0 1px 0 #ffffffb8, 0 8px 28px #17132938;
-
-    color: #743ffa;
-    text-decoration: none;
-    white-space: nowrap;
-    font: 500 14px "DM Sans", sans-serif;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: inset 0 1px 0 #ffffffb8, 0 12px 30px #17132955;
-    }
-
-    span {
-      font-size: 24px;
+      &:focus-visible { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); }
     }
   }
 }
 
-.name-title {
-  font-size: 18px;
+.resume-button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font: 600 14.5px/1 $sans;
+  color: #2a1f7a;
+  text-decoration: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffffff 0%, #e6dcff 60%, #ffd9ee 100%);
+  box-shadow: 0 8px 24px rgba(10, 6, 40, 0.4), inset 0 1px 0 #fff;
+  transition: transform 0.35s $ease, box-shadow 0.35s ease;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    transition: transform 0.4s $ease;
+  }
+
+  // light sweep
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+    transform: skewX(-20deg);
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(10, 6, 40, 0.5), 0 0 28px rgba(200, 180, 255, 0.55), inset 0 1px 0 #fff;
+    outline: none;
+    &::before { animation: sweep 0.9s ease; }
+    svg { transform: translateY(2px); }
+  }
+  &:active { transform: translateY(0) scale(0.97); }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 }
 
 @media (max-width: 760px) {
   .site-nav {
-    min-height: 78px;
-    padding: 14px 18px;
-    gap: 12px;
+    padding-left: 16px;
+    &__links { display: none; }
+    &__name { font-size: 16px; }
+  }
+  .resume-button { padding: 11px 16px; font-size: 13px; }
+}
 
-    &__links {
-      display: none;
-    }
-
-    .resume-button {
-      min-height: 46px;
-      padding: 0 17px;
-      font-size: 14px;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .site-nav, .site-nav *, .resume-button, .resume-button * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }
