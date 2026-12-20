@@ -1,0 +1,50 @@
+.sakura-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sakura-particle {
+  opacity: 0.5;
+}
+
+.sakura-particle.flower {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 4px var(--color));
+}
+
+@keyframes sakura-fall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translate3d(var(--drift), 50vh, 0) rotate(180deg);
+  }
+
+  90% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translate3d(calc(var(--drift) * -1), 110vh, 0)
+      rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sakura-particle {
+    animation: none;
+    display: none;
+  }
+}

@@ -6,13 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "start" : "npm run dev",
+    "start": "npm run dev",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sakura-js": "^1.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

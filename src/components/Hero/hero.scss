@@ -6,6 +6,20 @@
   overflow: hidden;
   background: #000;
 
+  isolation: isolate;
+
+  &__bg {
+    z-index: 0;
+  }
+
+  &__shade {
+    z-index: 1;
+  }
+
+  &__content {
+    z-index: 2;
+  }
+
   &__bg { position: absolute; inset: 0; }
 
   // soft dark pool behind the card + darker top edge for the navbar
@@ -21,6 +35,7 @@
   &__content {
     position: relative;
     z-index: 2;
+    isolation: isolate;
     height: 100%;
     display: flex;
     justify-content: center;
@@ -31,4 +46,6 @@
 
     > * { pointer-events: auto; }
   }
+
+
 }
