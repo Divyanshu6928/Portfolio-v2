@@ -1,6 +1,6 @@
 
 import { useEffect, useRef } from "react";
-import "./sakuraRain.scss";
+import "./sakurarain.scss";
 
 const SakuraRain = () => {
   const containerRef = useRef(null);
