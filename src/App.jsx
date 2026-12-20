@@ -1,14 +1,14 @@
 
 import About from "./components/About/About";
 import Hero from "./components/Hero/Hero";
-import "./global/styles/global.scss";
 import SakuraRain from "./components/shared/SakuraRain/SakuraRain";
+import "./global/styles/global.scss";
 
 function App() {
 
   return (
     <>
-    <SakuraRain/>
+      <SakuraRain/>
       <Hero />
       <About />
     </>

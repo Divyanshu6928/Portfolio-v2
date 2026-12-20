@@ -13,7 +13,8 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sakura-js": "^1.2.0"
+    "sakura-js": "^1.2.0",
+    "sakura-rain": "^0.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
