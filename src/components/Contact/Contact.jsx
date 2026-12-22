@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import "./Contact.scss";
+import "./contact.scss";
 
 /* ───────────── Dummy data (swap with your own) ───────────── */
 const EMAIL = "divyanshu2003.dev@gmail.com";
