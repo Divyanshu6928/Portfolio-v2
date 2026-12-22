@@ -11,7 +11,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: fixed;
   top: 18px;
   left: 50%;
-  z-index: 50;
+  z-index: 100;
   width: min(1240px, calc(100% - 40px));
   translate: -50% 0;
   display: flex;

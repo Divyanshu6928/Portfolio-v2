@@ -1,0 +1,431 @@
+// Mirrors about.scss exactly: same palette, fonts, dark-glass card fill, section background and glow.
+// All class names are prefixed (sk- / skills) so nothing here touches the existing sections.
+$lav: #eee8ff;
+$ink: #0a0a0a;
+$purple: #6c4dff;
+$purple-lt: #a58bff;
+
+$serif: "Playfair Display", Georgia, serif;
+$sans: "DM Sans", system-ui, sans-serif;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$btn-fill: linear-gradient(135deg, #fff 0%, #e2d7ff 55%, #ffd3ec 100%);
+
+@keyframes sk-pop { 0% { transform: scale(1); } 40% { transform: scale(1.4) rotate(-12deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes sk-ring { from { opacity: 0.95; transform: scale(1); } to { opacity: 0; transform: scale(1.22); } }
+@keyframes sk-sheen { to { transform: translateX(420%) skewX(-20deg); } }
+@keyframes sk-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+.skills {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 8vw, 96px) 24px clamp(72px, 9vw, 120px);
+  font-family: $sans;
+  color: #fff;
+  // no background of its own: the page background is fixed behind everything (GlobalBackground)
+  background: transparent;
+
+  &__inner { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; }
+
+  &__head { margin-bottom: 36px; }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font: 700 12px/1 $sans;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(238, 232, 255, 0.7);
+    b { color: $purple-lt; }
+    &::after { content: ""; width: 44px; height: 2px; background: $purple-lt; box-shadow: 0 0 12px $purple; transition: width 0.5s $ease; }
+    &:hover::after { width: 90px; }
+  }
+
+  h2 {
+    margin: 14px 0 0;
+    font: 800 clamp(34px, 4.8vw, 64px) / 1.04 $serif;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 4px 34px rgba(120, 95, 255, 0.6);
+
+    .w {
+      display: inline-block;
+      -webkit-text-stroke: 2px transparent;
+      transition: transform 0.35s $ease, color 0.25s ease, text-shadow 0.25s ease, -webkit-text-stroke-color 0.25s ease;
+      &:hover { transform: translateY(-6px) rotate(-3deg); color: transparent; -webkit-text-stroke-color: $purple-lt; text-shadow: 0 0 28px rgba(108, 77, 255, 0.95); }
+    }
+  }
+
+  &__sub {
+    margin: 14px 0 0;
+    font: 500 15.5px/1.5 $sans;
+    color: rgba(238, 232, 255, 0.72);
+    span { color: #fff; font-weight: 700; }
+  }
+
+  &__list { display: grid; gap: 16px; }
+}
+
+/* ───────────── Accordion item: About's dark glass ───────────── */
+.sk-item {
+  --mx: 50%;
+  --my: 0%;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 32px;
+  color: #fff;
+
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(140, 120, 255, 0.1) 100%),
+    rgba(12, 9, 38, 0.62);
+  box-shadow:
+    0 40px 90px -24px rgba(4, 2, 22, 0.85),
+    0 12px 30px rgba(4, 2, 22, 0.45),
+    0 0 50px rgba(108, 77, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+  opacity: 0;
+  translate: 0 44px;
+  transition:
+    opacity 0.7s $ease calc(var(--i) * 100ms),
+    translate 0.9s $ease calc(var(--i) * 100ms),
+    box-shadow 0.5s ease;
+
+  &.is-in { opacity: 1; translate: 0 0; }
+
+  // cursor-following light
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(480px circle at var(--mx) var(--my), rgba(190, 170, 255, 0.22), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  // hairline gradient border that rotates with the cursor
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1.3px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(from calc(var(--mx) * 3.6), rgba(255, 255, 255, 0.85), rgba(185, 166, 255, 0.28) 28%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 160, 210, 0.55) 78%, rgba(255, 255, 255, 0.85));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  &:hover, &.is-open { &::before { opacity: 1; } }
+  &:hover, &.is-open {
+    box-shadow:
+      0 50px 100px -24px rgba(4, 2, 22, 0.9),
+      0 12px 30px rgba(4, 2, 22, 0.5),
+      0 0 90px rgba(108, 77, 255, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  }
+
+  &__title { margin: 0; font: inherit; }
+
+  /* header */
+  &__head {
+    all: unset;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 32px;
+    cursor: pointer;
+    transition: padding 0.4s $ease;
+
+    // light sheen sweeping across on hover
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 18%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+    &:hover::before { animation: sk-sheen 0.9s ease; }
+
+    &:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 32px; }
+    &:active { .sk-item__name { transform: scale(0.99); } }
+  }
+
+  &__num {
+    min-width: 34px;
+    font: 700 13px/1 $sans;
+    letter-spacing: 0.16em;
+    color: $purple-lt;
+    transition: transform 0.4s $ease, color 0.25s ease, text-shadow 0.25s ease;
+  }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    font: 800 clamp(22px, 2.5vw, 32px) / 1.1 $serif;
+    letter-spacing: -0.015em;
+    text-shadow: 0 4px 24px rgba(120, 95, 255, 0.5);
+    transition: transform 0.4s $ease, text-shadow 0.3s ease;
+  }
+
+  &__count {
+    padding: 8px 14px;
+    font: 700 12px/1 $sans;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(238, 232, 255, 0.9);
+    background: rgba(10, 7, 35, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease, transform 0.4s $ease;
+  }
+
+  // plus that becomes a minus, pulled toward the cursor
+  &__icon {
+    --tx: 0px;
+    --ty: 0px;
+    position: relative;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.07);
+    translate: var(--tx) var(--ty);
+    transition: translate 0.25s ease-out, transform 0.5s $ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+    i {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 16px;
+      height: 2px;
+      margin: -1px 0 0 -8px;
+      border-radius: 2px;
+      background: #fff;
+      transition: transform 0.5s $ease, background 0.3s ease;
+      &:last-child { transform: rotate(90deg); }
+    }
+  }
+
+  &__head:hover &__num { transform: translateX(6px); color: #fff; text-shadow: 0 0 14px rgba(150, 120, 255, 0.95); }
+  &__head:hover &__name { transform: translateX(4px); text-shadow: 0 0 30px rgba(120, 95, 255, 0.95); }
+  &__head:hover &__count { border-color: #fff; transform: translateY(-2px); box-shadow: 0 0 18px rgba(108, 77, 255, 0.6); }
+  &__head:hover &__icon { transform: rotate(90deg) scale(1.08); border-color: #fff; background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 22px rgba(108, 77, 255, 0.6); }
+
+  &.is-open &__head { padding-bottom: 16px; }
+  &.is-open &__count { background: $btn-fill; color: #231a6e; border-color: #fff; }
+  &.is-open &__icon {
+    background: $btn-fill;
+    border-color: #fff;
+    box-shadow: 0 0 26px rgba(200, 180, 255, 0.6);
+    transform: rotate(180deg);
+    i { background: #231a6e; &:last-child { transform: rotate(0deg); } }
+  }
+  &.is-open &__head:hover &__icon { transform: rotate(180deg) scale(1.08); }
+}
+
+/* ───────────── Panel (smooth height via grid rows) ───────────── */
+.sk-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s $ease;
+
+  &__inner {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s 0.6s;
+  }
+
+  &__content {
+    position: relative;
+    padding: 8px 32px 32px;
+    display: grid;
+    gap: 22px;
+
+    // a line that draws itself across the top when the panel opens
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 32px;
+      right: 32px;
+      height: 2px;
+      border-radius: 2px;
+      background: $purple-lt;
+      box-shadow: 0 0 14px $purple;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.8s $ease;
+    }
+  }
+}
+.sk-item.is-open .sk-panel { grid-template-rows: 1fr; }
+.sk-item.is-open .sk-panel__inner { visibility: visible; transition-delay: 0s; }
+.sk-item.is-open .sk-panel__content::before { transform: scaleX(1); transition-delay: 0.1s; }
+
+.sk-group {
+  &__label {
+    display: block;
+    margin-bottom: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font: 700 11.5px/1 $sans;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(220, 210, 255, 0.65);
+    transition: color 0.25s ease, letter-spacing 0.4s $ease, text-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  // the purple line at the top of the panel already marks the start of the first group
+  &:first-child &__label { border-top-color: transparent; padding-top: 10px; }
+  &:hover &__label { color: #fff; letter-spacing: 0.24em; text-shadow: 0 0 14px rgba(150, 120, 255, 0.95); border-color: rgba(165, 139, 255, 0.6); }
+}
+
+/* ───────────── Logo grid ───────────── */
+.sk-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.sk-tile {
+  --px: 50%;
+  --py: 50%;
+  --trx: 0deg;
+  --try: 0deg;
+  --lift: 0px;
+  --ty: 12px;
+  --sc: 0.96;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  cursor: default;
+
+  // staggered entrance when the category opens
+  opacity: 0;
+  transform: perspective(600px) translateY(calc(var(--ty) + var(--lift))) scale(var(--sc)) rotateX(var(--trx)) rotateY(var(--try));
+  transition:
+    opacity 0.4s ease,
+    transform 0.45s $ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+
+  // light that follows the cursor inside the tile
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(110px circle at var(--px) var(--py), rgba(255, 255, 255, 0.7), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  // ring that pulses out when clicked
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 2px solid $purple-lt;
+    box-shadow: 0 0 18px $purple;
+    opacity: 0;
+    pointer-events: none;
+  }
+  &.is-ping::after { animation: sk-ring 0.6s ease-out; }
+
+  &__logo {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: $lav;
+    background: rgba(10, 7, 35, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 11px;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.45s $ease;
+
+    svg { width: 19px; height: 19px; }
+  }
+
+  &__name { font: 600 14px/1.3 $sans; min-width: 0; transition: transform 0.35s $ease; }
+}
+
+.sk-item.is-open .sk-tile {
+  --ty: 0px;
+  --sc: 1;
+  opacity: 1;
+  transition-delay: calc(var(--t) * 26ms + 160ms), calc(var(--t) * 26ms + 160ms), 0s, 0s, 0s, 0s;
+
+  &:hover {
+    --lift: -4px;
+    --sc: 1.03;
+    background: $btn-fill;
+    color: #231a6e;
+    border-color: #fff;
+    box-shadow: 0 10px 26px rgba(4, 2, 22, 0.5), 0 0 26px rgba(200, 180, 255, 0.6), inset 0 1px 0 #fff;
+    transition: opacity 0.4s ease, transform 0.12s ease-out, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+
+    &::before { opacity: 0.55; }
+    .sk-tile__logo { background: #231a6e; color: #fff; border-color: #231a6e; transform: rotate(-8deg) scale(1.1); svg { animation: sk-bob 1.2s ease-in-out infinite; } }
+    .sk-tile__name { transform: translateX(3px); }
+  }
+  &:active { --lift: 0px; --sc: 0.96; }
+}
+
+/* ───────────── Responsive ───────────── */
+@media (max-width: 760px) {
+  .sk-item {
+    border-radius: 26px;
+    &__head { gap: 14px; padding: 20px; }
+    &__count { display: none; }
+    &__icon { flex-basis: 40px; width: 40px; height: 40px; }
+  }
+  .sk-panel__content { padding: 8px 20px 24px; &::before { left: 20px; right: 20px; } }
+  .sk-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+@media (max-width: 460px) {
+  .skills { padding-inline: 16px; }
+  .sk-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sk-tile { padding-right: 10px; gap: 10px; &__logo { flex-basis: 34px; width: 34px; height: 34px; } &__name { font-size: 13px; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-item { opacity: 1; translate: 0 0; }
+  .sk-item, .sk-item *, .sk-item *::before, .sk-item *::after, .sk-panel { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
+  .sk-tile { opacity: 1; --ty: 0px; --sc: 1; }
+}

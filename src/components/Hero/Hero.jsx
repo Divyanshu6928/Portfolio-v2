@@ -30,7 +30,6 @@ export default function Hero() {
       </div>
       <div className="hero__shade" aria-hidden="true" />
 
-      <Navbar />
 
       <main className="hero__content">
         <ProfileCard />
