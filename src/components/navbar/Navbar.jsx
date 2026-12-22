@@ -12,7 +12,7 @@ const LINKS = [
 ];
 
 
-export default function Navbar({ resumeUrl = "../../../assets/resume.pdf" }) {
+export default function Navbar({ resumeUrl = "../../../assets/Divyanshu's_FullStack_Resume.pdf" }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
