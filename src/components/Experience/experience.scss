@@ -1,0 +1,520 @@
+// Same visual language as About / Skills: dark glass, cursor-following border + light, glowing purple accents.
+$lav: #eee8ff;
+$ink: #0a0a0a;
+$purple: #6c4dff;
+$purple-lt: #a58bff;
+
+$serif: "Playfair Display", Georgia, serif;
+$sans: "DM Sans", system-ui, sans-serif;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+$btn-fill: linear-gradient(135deg, #fff 0%, #e2d7ff 55%, #ffd3ec 100%);
+
+@keyframes ex-ping { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes ex-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes ex-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+
+/* light-fill hover (the ProfileCard button look) */
+@mixin lit {
+  background: $btn-fill;
+  color: #231a6e;
+  border-color: #fff;
+  box-shadow: 0 10px 26px rgba(4, 2, 22, 0.5), 0 0 26px rgba(200, 180, 255, 0.6), inset 0 1px 0 #fff;
+}
+
+.experience {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 8vw, 96px) 24px;
+  font-family: $sans;
+  color: #fff;
+  background: transparent; // page background is the fixed GlobalBackground layer
+  scroll-margin-top: 20px;
+
+  &__inner { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; pointer-events: none; }
+  .ex-card, .ex-switch, h2 .w { pointer-events: auto; }
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font: 700 12px/1 $sans;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(238, 232, 255, 0.7);
+    b { color: $purple-lt; }
+    &::after { content: ""; width: 44px; height: 2px; background: $purple-lt; box-shadow: 0 0 12px $purple; }
+  }
+
+  h2 {
+    margin: 14px 0 0;
+    max-width: 18ch;
+    font: 800 clamp(34px, 4.8vw, 64px) / 1.04 $serif;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 4px 34px rgba(120, 95, 255, 0.6);
+
+    .w {
+      display: inline-block;
+      -webkit-text-stroke: 2px transparent;
+      transition: transform 0.35s $ease, color 0.25s ease, text-shadow 0.25s ease, -webkit-text-stroke-color 0.25s ease;
+      &:hover { transform: translateY(-6px) rotate(-3deg); color: transparent; -webkit-text-stroke-color: $purple-lt; text-shadow: 0 0 28px rgba(108, 77, 255, 0.95); }
+    }
+  }
+}
+
+/* optional switcher (only renders with 2+ experiences) */
+.ex-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(12, 9, 38, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  button {
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(238, 232, 255, 0.78);
+    font: 700 13px/1 $sans;
+    cursor: pointer;
+    transition: transform 0.3s $ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    &:hover { transform: translateY(-2px); color: #fff; background: rgba(255, 255, 255, 0.1); }
+    &.is-on { @include lit; }
+    &:focus-visible { outline: 2px solid $purple-lt; outline-offset: 2px; }
+  }
+}
+
+/* ───────────── Grid ───────────── */
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  animation: ex-in 0.5s $ease both;
+
+  .ex-card--co { grid-column: 1 / span 5; }
+  .ex-card--proj { grid-column: 6 / span 7; }
+}
+
+/* ───────────── Shared card: dark glass ───────────── */
+.ex-card {
+  --mx: 50%;
+  --my: 0%;
+  --rx: 0deg;
+  --ry: 0deg;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  box-sizing: border-box;
+  border-radius: 32px;
+  color: #fff;
+
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(140, 120, 255, 0.1) 100%),
+    rgba(12, 9, 38, 0.62);
+  box-shadow:
+    0 40px 90px -24px rgba(4, 2, 22, 0.85),
+    0 12px 30px rgba(4, 2, 22, 0.45),
+    0 0 50px rgba(108, 77, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+  opacity: 0;
+  translate: 0 44px;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  will-change: transform;
+  transition:
+    opacity 0.7s $ease calc(var(--i) * 120ms),
+    translate 0.9s $ease calc(var(--i) * 120ms),
+    transform 0.6s $ease,
+    box-shadow 0.5s ease;
+
+  &.is-in { opacity: 1; translate: 0 0; }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: rgba(14, 10, 44, 0.94);
+  }
+
+  // cursor-following light
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(480px circle at var(--mx) var(--my), rgba(190, 170, 255, 0.2), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  // hairline gradient border that rotates with the cursor
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1.3px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(from calc(var(--mx) * 3.6), rgba(255, 255, 255, 0.85), rgba(185, 166, 255, 0.28) 28%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 160, 210, 0.55) 78%, rgba(255, 255, 255, 0.85));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  &:hover {
+    box-shadow:
+      0 50px 100px -24px rgba(4, 2, 22, 0.9),
+      0 12px 30px rgba(4, 2, 22, 0.5),
+      0 0 90px rgba(108, 77, 255, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    transition:
+      opacity 0.7s $ease calc(var(--i) * 120ms),
+      translate 0.9s $ease calc(var(--i) * 120ms),
+      transform 0.12s ease-out,
+      box-shadow 0.5s ease;
+    &::before { opacity: 1; }
+  }
+
+  h3 {
+    margin: 0;
+    font: 800 clamp(24px, 2.4vw, 32px) / 1.1 $serif;
+    letter-spacing: -0.015em;
+    color: #fff;
+    text-shadow: 0 4px 24px rgba(120, 95, 255, 0.5);
+  }
+
+  hr {
+    width: 100%;
+    height: 1px;
+    margin: 24px 0;
+    border: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(165, 139, 255, 0.12) 60%, transparent);
+  }
+}
+
+/* ───────────── Left: company ───────────── */
+.ex-card--co {
+  .ex-co__logo {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    background: rgba(10, 7, 35, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 0 30px rgba(108, 77, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    transition: transform 0.45s $ease, box-shadow 0.4s ease, background 0.3s ease, border-color 0.3s ease;
+
+    span { font: 800 26px/1 $serif; letter-spacing: -0.02em; color: #fff; transition: color 0.3s ease; }
+
+    // sweeping shine
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: -60%;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: skewX(-20deg);
+      opacity: 0;
+    }
+  }
+  &:hover .ex-co__logo {
+    transform: rotate(-6deg) scale(1.06);
+    @include lit;
+    span { color: #231a6e; }
+    &::after { opacity: 1; transition: left 0.9s $ease; left: 130%; }
+  }
+
+  .ex-co__role {
+    margin: 10px 0 0;
+    font: 500 16px/1.4 $sans;
+    color: rgba(238, 232, 255, 0.78);
+  }
+}
+
+.ex-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font: 700 12px/1 $sans;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(108, 77, 255, 0.22);
+  border: 1px solid rgba(165, 139, 255, 0.5);
+  box-shadow: 0 0 22px rgba(108, 77, 255, 0.3);
+
+  i {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $purple-lt;
+    box-shadow: 0 0 10px $purple-lt;
+    &::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: $purple-lt; animation: ex-ping 1.8s ease-out infinite; }
+  }
+}
+
+.ex-facts {
+  margin: 22px 0 0;
+  display: grid;
+  gap: 18px;
+
+  div {
+    display: grid;
+    gap: 6px;
+    padding-left: 16px;
+    position: relative;
+    // glowing marker bar that grows on hover
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 2px; bottom: 2px;
+      width: 2px;
+      border-radius: 2px;
+      background: $purple-lt;
+      box-shadow: 0 0 12px $purple;
+      transform: scaleY(0.35);
+      transform-origin: top;
+      transition: transform 0.45s $ease;
+    }
+    &:hover::before { transform: scaleY(1); }
+  }
+  dd { margin: 0; order: -1; font: 700 22px/1.15 $sans; letter-spacing: -0.01em; color: #fff; }
+  dt { font: 600 11.5px/1 $sans; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(220, 210, 255, 0.7); }
+}
+
+.ex-label {
+  margin: 0 0 14px;
+  font: 700 11.5px/1 $sans;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(220, 210, 255, 0.8);
+}
+
+.ex-chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  li {
+    padding: 10px 16px;
+    border-radius: 999px;
+    font: 600 14px/1 $sans;
+    color: #fff;
+    background: rgba(10, 7, 35, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    cursor: default;
+    transition: transform 0.3s $ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    &:hover { transform: translateY(-3px) rotate(-1.5deg); @include lit; }
+  }
+}
+
+/* ───────────── Right: projects ───────────── */
+.ex-proj-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+
+  p { margin: 8px 0 0; font: 500 15px/1.4 $sans; color: rgba(238, 232, 255, 0.7); }
+
+  &__icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    color: #fff;
+    background: rgba(10, 7, 35, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    transition: transform 0.4s $ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  }
+}
+.ex-card--proj:hover .ex-proj-head__icon { transform: rotate(-8deg) scale(1.08); @include lit; }
+
+.ex-projs { display: grid; gap: 14px; }
+
+.ex-proj {
+  --px: 50%;
+  --py: 50%;
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 14px 14px 18px;
+  border-radius: 22px;
+  color: inherit;
+  text-decoration: none;
+  background: rgba(10, 7, 35, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.45s $ease, border-color 0.3s ease, box-shadow 0.4s ease, background 0.3s ease;
+
+  // per-project cursor light
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(260px circle at var(--px) var(--py), rgba(165, 139, 255, 0.22), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(165, 139, 255, 0.6);
+    box-shadow: 0 22px 44px -16px rgba(4, 2, 22, 0.85), 0 0 36px rgba(108, 77, 255, 0.35);
+    &::before { opacity: 1; }
+  }
+  &:focus-visible { outline: 2px solid $purple-lt; outline-offset: 3px; }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 16 / 7.4;
+    overflow: hidden;
+    border-radius: 14px;
+    background: rgba(108, 77, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s $ease, filter 0.5s ease; filter: saturate(0.85); }
+  }
+  &:hover &__media img { transform: scale(1.06); filter: saturate(1.1); }
+
+  &__ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(238, 232, 255, 0.7);
+    font: 500 14px/1 $sans;
+    // faint dotted pattern so the placeholder isn't a flat block
+    background-image: radial-gradient(rgba(190, 170, 255, 0.22) 1px, transparent 1.4px);
+    background-size: 18px 18px;
+    svg { transition: transform 0.5s $ease, color 0.3s ease; }
+  }
+  &:hover &__ph svg { transform: translateY(-4px) scale(1.12); color: #fff; }
+
+  // arrow button that slides in on hover
+  &__go {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    @include lit;
+    opacity: 0;
+    transform: translate(-8px, 8px) scale(0.8);
+    transition: opacity 0.3s ease, transform 0.45s $ease;
+  }
+  &:hover &__go { opacity: 1; transform: none; }
+
+  &__title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 18px 4px 0;
+    font: 800 clamp(19px, 1.9vw, 24px) / 1.2 $serif;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  &__no {
+    font: 700 12px/1 $sans;
+    letter-spacing: 0.14em;
+    color: $purple-lt;
+    text-shadow: 0 0 14px rgba(108, 77, 255, 0.9);
+  }
+  &__desc { margin: 8px 4px 0; font: 400 15px/1.5 $sans; color: rgba(238, 232, 255, 0.76); }
+
+  &__tags {
+    margin: 14px 4px 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    li {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: 600 13px/1 $sans;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.3s $ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      &:hover { transform: translateY(-2px); @include lit; }
+    }
+  }
+}
+
+/* ───────────── Footer breadcrumb ───────────── */
+.ex-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 26px 4px 0;
+  font: 700 12px/1 $sans;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(238, 232, 255, 0.6);
+  pointer-events: auto;
+
+  span { transition: color 0.3s ease, text-shadow 0.3s ease; cursor: default; &:hover { color: #fff; text-shadow: 0 0 18px rgba(165, 139, 255, 0.95); } }
+  svg { color: $purple-lt; }
+  &:hover svg { animation: ex-nudge 0.9s ease-in-out infinite; }
+}
+
+/* ───────────── Responsive ───────────── */
+@media (max-width: 880px) {
+  .ex-grid { grid-template-columns: 1fr; .ex-card--co, .ex-card--proj { grid-column: 1 / -1; } }
+  .ex-card--co { .ex-chips { margin-top: 0; } }
+}
+@media (max-width: 560px) {
+  .experience { padding-inline: 16px; }
+  .ex-card { padding: 22px; border-radius: 26px; }
+  .ex-foot { justify-content: flex-start; flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-card { opacity: 1; translate: 0 0; }
+  .ex-grid { animation: none; }
+  .ex-card, .ex-card *, .ex-card *::before, .ex-card *::after, .ex-foot * { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
+}

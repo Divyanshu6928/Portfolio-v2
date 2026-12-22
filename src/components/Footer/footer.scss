@@ -1,0 +1,237 @@
+// Same visual language as the other sections, but full-bleed: it spans the whole viewport width.
+$purple: #6c4dff;
+$purple-lt: #a58bff;
+
+$serif: "Playfair Display", Georgia, serif;
+$sans: "DM Sans", system-ui, sans-serif;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$btn-fill: linear-gradient(135deg, #fff 0%, #e2d7ff 55%, #ffd3ec 100%);
+
+@keyframes ft-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes ft-flow { to { background-position: 200% 0; } }
+
+.site-footer {
+  --mx: 50%;
+  --my: 0%;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: $sans;
+  color: #fff;
+
+  // dark glass band over the global background
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 40%, rgba(140, 120, 255, 0.08) 100%),
+    rgba(10, 7, 32, 0.72);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 -30px 80px -20px rgba(108, 77, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: rgba(12, 9, 38, 0.95);
+  }
+
+  // cursor-following light across the full width
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(720px circle at var(--mx) var(--my), rgba(190, 170, 255, 0.18), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  &:hover::before { opacity: 1; }
+
+  // glowing top hairline that travels with the cursor
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent 0%, rgba(165, 139, 255, 0.15) calc(var(--mx) - 30%), rgba(255, 255, 255, 0.9) var(--mx), rgba(165, 139, 255, 0.15) calc(var(--mx) + 30%), transparent 100%);
+    filter: drop-shadow(0 0 8px rgba(165, 139, 255, 0.9));
+    pointer-events: none;
+  }
+
+  &__body {
+    width: 100%;
+    box-sizing: border-box;
+    padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 80px) clamp(22px, 3vw, 36px);
+  }
+}
+
+/* ───────────── Content ───────────── */
+.ft-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 12px/1 $sans;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(238, 232, 255, 0.7);
+  &::after { content: ""; width: 44px; height: 2px; background: $purple-lt; box-shadow: 0 0 12px $purple; }
+}
+
+/* two columns: copy on the left, monogram on the right */
+.ft-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(20px, 4vw, 64px);
+}
+.ft-left { min-width: 0; }
+
+// DG monogram: second font (DM Sans), big, outlined-on-hover letters
+.ft-mark {
+  display: flex;
+  align-self: center;
+  gap: 0.02em;
+  font: 800 clamp(96px, 15vw, 240px) / 0.9 $sans;
+  letter-spacing: -0.06em;
+  color: #fff;
+  text-shadow: 0 6px 50px rgba(120, 95, 255, 0.6);
+
+  &__c {
+    display: inline-block;
+    -webkit-text-stroke: 2px transparent;
+    cursor: default;
+    transition: transform 0.45s $ease, color 0.3s ease, text-shadow 0.3s ease, -webkit-text-stroke-color 0.3s ease;
+    &:hover { transform: translateY(-10px) rotate(-4deg); color: transparent; -webkit-text-stroke-color: $purple-lt; text-shadow: 0 0 40px rgba(108, 77, 255, 0.95); }
+  }
+}
+
+.ft-lines {
+  margin: clamp(18px, 2.4vw, 30px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: clamp(2px, 0.6vw, 8px);
+
+  li {
+    font: 800 clamp(30px, 5.6vw, 92px) / 1.1 $serif;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.92);
+
+    > span {
+      position: relative;
+      display: inline-block;
+      cursor: default;
+      transition: transform 0.5s $ease, color 0.3s ease, text-shadow 0.3s ease;
+      // glowing underline that draws in on hover
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: -2px;
+        height: 3px;
+        border-radius: 3px;
+        background: $purple-lt;
+        box-shadow: 0 0 16px $purple;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.55s $ease;
+      }
+      &:hover { transform: translateX(14px); text-shadow: 0 0 36px rgba(120, 95, 255, 0.9); &::after { transform: scaleX(1); } }
+    }
+  }
+
+  // the last line carries the purple glow, with a slow light flowing through it
+  .is-last > span {
+    color: $purple-lt;
+    background: linear-gradient(90deg, #8f74ff 0%, #d4c6ff 25%, #8f74ff 50%, #d4c6ff 75%, #8f74ff 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 22px rgba(108, 77, 255, 0.65));
+    animation: ft-flow 6s linear infinite;
+  }
+}
+
+/* ───────────── Bottom bar ───────────── */
+.ft-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: clamp(30px, 4vw, 52px);
+  padding-top: 22px;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), rgba(165, 139, 255, 0.14) 60%, transparent);
+  }
+
+  &__copy {
+    font: 600 13px/1 $sans;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(238, 232, 255, 0.62);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    &:hover { color: #fff; text-shadow: 0 0 18px rgba(165, 139, 255, 0.9); }
+  }
+}
+
+.ft-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 20px;
+  border-radius: 999px;
+  font: 700 13px/1 $sans;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(10, 7, 35, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  cursor: pointer;
+  transition: transform 0.35s $ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); transition: transform 0.45s $ease, background 0.3s ease; }
+
+  &:hover {
+    transform: translateY(-3px);
+    background: $btn-fill;
+    color: #231a6e;
+    border-color: #fff;
+    box-shadow: 0 10px 26px rgba(4, 2, 22, 0.5), 0 0 26px rgba(200, 180, 255, 0.6), inset 0 1px 0 #fff;
+    i { transform: translateY(-3px); background: rgba(35, 26, 110, 0.12); }
+  }
+  &:active { transform: scale(0.96); }
+  &:focus-visible { outline: 2px solid $purple-lt; outline-offset: 3px; }
+}
+
+/* ───────────── Staggered reveal on scroll ───────────── */
+.site-footer {
+  .ft-eyebrow, .ft-mark__c, .ft-lines li, .ft-bar { opacity: 0; }
+  &.is-in {
+    .ft-eyebrow { animation: ft-rise 0.7s $ease 0.05s both; }
+    .ft-mark__c { animation: ft-rise 0.8s $ease both; animation-delay: calc(0.12s + var(--k) * 90ms); }
+    .ft-lines li { animation: ft-rise 0.8s $ease both; animation-delay: calc(0.3s + var(--k) * 130ms); }
+    .ft-bar { animation: ft-rise 0.8s $ease 0.75s both; }
+  }
+}
+
+@media (max-width: 720px) {
+  .ft-main { grid-template-columns: 1fr; }
+  .ft-mark { justify-self: end; font-size: clamp(88px, 30vw, 160px); }
+}
+@media (max-width: 560px) {
+  .ft-bar { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .ft-eyebrow, .site-footer .ft-mark__c, .site-footer .ft-lines li, .site-footer .ft-bar { opacity: 1; }
+  .site-footer, .site-footer *, .site-footer *::before, .site-footer *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}

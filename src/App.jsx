@@ -1,7 +1,12 @@
 
 import About from "./components/About/About";
+import Contact from "./components/Contact/Contact";
+import Education from "./components/Education/Education";
+import Experience from "./components/Experience/Experience";
+import Footer from "./components/Footer/Footer";
 import Hero from "./components/Hero/Hero";
 import Navbar from "./components/navbar/Navbar";
+import Project from "./components/Projects/Project";
 import GlobalBackground from "./components/shared/GlobalBackground/GlobalBackground";
 import SakuraRain from "./components/shared/SakuraRain/SakuraRain";
 import Skills from "./components/Skills/Skills";
@@ -17,6 +22,11 @@ function App() {
       <Hero />
       <About />
       <Skills/>
+      <Experience/>
+      <Education/>
+      <Project/>
+      <Contact/>
+      <Footer/>
     </>
   );
 }

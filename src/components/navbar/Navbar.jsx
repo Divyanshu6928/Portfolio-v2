@@ -1,14 +1,18 @@
 import "./navbar.scss";
 import { useEffect, useState } from "react";
 
+
 const LINKS = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
+  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ resumeUrl = "/resume.pdf" }) {
+
+export default function Navbar({ resumeUrl = "../../../public/assets/resume.pdf" }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
