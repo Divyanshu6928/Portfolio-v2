@@ -13,8 +13,16 @@ import SakuraRain from "./components/shared/SakuraRain/SakuraRain";
 import SmoothScroll from "./components/shared/SmoothScroll";
 import Skills from "./components/Skills/Skills";
 import "./global/styles/global.scss";
+import { sendChatMessage } from "./services/api";
+import { useEffect } from "react";
 
 function App() {
+
+ useEffect(() => {
+    sendChatMessage("Tell me about Moodify")
+      .then(data => console.log(data))
+      .catch(error => console.error(error));
+  }, []);
 
   return (
     <>
