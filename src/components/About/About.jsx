@@ -127,9 +127,7 @@ export default function About() {
               <span className="eyebrow">Hello <span className="wave" aria-hidden="true">👋</span></span>
               <h3>{PROFILE.headline}</h3>
               <p>
-                I'm a <mark>frontend developer</mark> who sweats the small things: motion, spacing and the
-                feel of a click. I like building <mark>fast</mark>, <mark>accessible</mark> products that
-                still feel a little bit magical.
+                I'm a <mark>full stack developer</mark> who loves bringing ideas to life through code. From designing smooth, intuitive interfaces to building the logic behind them, I enjoy working on every part of a product. I care about creating <mark>fast</mark>, <mark>reliable</mark>, and <mark>easy-to-use</mark> experiences that people genuinely enjoy using.
               </p>
 
               <button type="button" className="fact" onClick={nextFact} aria-live="polite">
