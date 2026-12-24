@@ -5,6 +5,7 @@ import Education from "./components/Education/Education";
 import Experience from "./components/Experience/Experience";
 import Footer from "./components/Footer/Footer";
 import Hero from "./components/Hero/Hero";
+import MusicPlayer from "./components/MusicPlayer/MusicPlayer";
 import Navbar from "./components/navbar/Navbar";
 import Project from "./components/Projects/Project";
 import GlobalBackground from "./components/shared/GlobalBackground/GlobalBackground";
@@ -16,8 +17,10 @@ function App() {
 
   return (
     <>
-      <Navbar/>,
+
+      <Navbar/>
       <SakuraRain/>
+      <MusicPlayer/>
       <GlobalBackground/>
       <Hero />
       <About />
