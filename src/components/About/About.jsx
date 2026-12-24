@@ -21,11 +21,11 @@ const FACTS = [
 ];
 
 const STACK = [
-  { label: "Languages", items: ["TypeScript", "JavaScript", "Python", "Go", "Java"] },
-  { label: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "SCSS", "Framer Motion", "GSAP", "Three.js", "WebGL"] },
+  { label: "Languages", items: ["TypeScript", "JavaScript", "Python"] },
+  { label: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "SCSS", "Framer Motion", "GSAP", "WebGL"] },
   { label: "Backend", items: ["Node.js", "Express.js", "NestJS", "Prisma ORM", "WebSockets", "Zod"] },
   { label: "Data", items: ["PostgreSQL", "MongoDB", "Redis", "MySQL"] },
-  { label: "Design", items: ["Figma", "Framer", "After Effects"] },
+  { label: "Design", items: ["Figma", "Framer"] },
   { label: "Tools", items: ["Git", "Docker", "GitHub Actions", "Vercel", "VS Code"] },
 ];
 
