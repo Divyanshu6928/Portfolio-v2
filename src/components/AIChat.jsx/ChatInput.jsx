@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react";
-import { SendIcon } from "./icons";
+import { SendIcon } from "./Icons.jsx";
 import { MAX_LENGTH, PLACEHOLDER } from "./chatConfig";
 
 export default function ChatInput({ value, onChange, onSend, pending, inputRef }) {

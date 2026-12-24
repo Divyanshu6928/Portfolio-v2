@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Avatar from "./Avatar";
 import ChatMessage from "./ChatMessage";
 import ChatInput from "./ChatInput";
-import { CloseIcon } from "./icons";
+import { CloseIcon } from "./Icons.jsx";
 import { NAME, SUBTITLE, WELCOME, SUGGESTIONS } from "./chatConfig";
 
 export default function ChatWindow({ open, messages, pending, onSend, onRetry, onClose }) {

@@ -1,5 +1,5 @@
 import Avatar from "./Avatar";
-import { RetryIcon } from "./icons";
+import { RetryIcon } from "./Icons.jsx";
 
 /* ───── tiny, safe markdown: **bold**, `code`, bullet / numbered lists, paragraphs ─────
    Everything is rendered as React text nodes, so model output can never inject HTML. */
