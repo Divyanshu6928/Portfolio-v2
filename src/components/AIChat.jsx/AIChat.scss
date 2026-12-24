@@ -1,0 +1,444 @@
+// DG's AI: same dark glass, violet glow and easing as the rest of the portfolio.
+$purple: #6c4dff;
+$purple-lt: #a58bff;
+$serif: "Playfair Display", Georgia, serif;
+$sans: "DM Sans", system-ui, sans-serif;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$btn-fill: linear-gradient(135deg, #fff 0%, #e2d7ff 55%, #ffd3ec 100%);
+$online: #4ade80;
+$glass:
+  linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(140, 120, 255, 0.12) 100%),
+  rgba(12, 9, 38, 0.72);
+
+@keyframes aic-in { from { opacity: 0; transform: scale(0.5) translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes aic-rotate { to { transform: rotate(360deg); } }
+@keyframes aic-breathe { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0.95; transform: scale(1.12); } }
+@keyframes aic-rise { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes aic-dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes aic-ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
+
+@mixin ring($w: 1.3px) {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: $w;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* The wrapper has no box of its own; it only carries the sizing variables.
+   Sizes mirror the music player (58px / 24px on desktop, 48px / 16px on mobile). */
+.aic {
+  display: contents;
+  --aic-size: 58px;
+  --aic-gap: 12px;
+  --aic-edge: 24px;
+  --aic-bottom: calc(var(--aic-edge) + env(safe-area-inset-bottom, 0px));
+  --aic-right: calc(var(--aic-edge) + var(--aic-size) + var(--aic-gap)); // directly left of the music icon
+  --aic-lift: 0px; // set from JS when the music panel is open / footer lift is active
+  font-family: $sans;
+  color: #fff;
+
+  button { font-family: inherit; }
+}
+
+/* ───────────── Floating icon ───────────── */
+.aic__dock {
+  position: fixed;
+  right: var(--aic-right);
+  bottom: calc(var(--aic-bottom) + var(--aic-lift));
+  z-index: 90; // same layer as the music player, under the navbar (100)
+  width: var(--aic-size);
+  height: var(--aic-size);
+  transition: bottom 0.6s $ease;
+  animation: aic-in 0.8s $ease 1.35s backwards;
+}
+
+.aic__fab {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  background: $glass;
+  box-shadow: 0 16px 36px -8px rgba(4, 2, 22, 0.8), 0 0 30px rgba(108, 77, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.55s $ease, box-shadow 0.4s ease;
+
+  // hairline ring; spins when the assistant is thinking
+  &::before {
+    @include ring;
+    z-index: 3;
+    background: conic-gradient(from 0deg, rgba(255, 255, 255, 0.9), rgba(185, 166, 255, 0.3) 30%, rgba(255, 255, 255, 0.06) 52%, rgba(255, 160, 210, 0.55) 78%, rgba(255, 255, 255, 0.9));
+  }
+
+  // soft purple glow breathing behind the avatar
+  .aic__fab-glow {
+    position: absolute;
+    inset: -7px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(140, 110, 255, 0.5), transparent 70%);
+    animation: aic-breathe 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .aic__fab-face { width: 100%; height: 100%; padding: 3px; box-sizing: border-box; transition: transform 0.6s $ease; }
+
+  &:hover { transform: translateY(-3px) scale(1.07); box-shadow: 0 22px 44px -8px rgba(4, 2, 22, 0.85), 0 0 52px rgba(108, 77, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+  &:hover .aic__fab-face { transform: scale(1.08) rotate(-4deg); }
+  &:active { transform: scale(0.94); }
+  &:focus-visible { outline: 2px solid $purple-lt; outline-offset: 4px; }
+}
+.aic.is-open .aic__fab { box-shadow: 0 16px 36px -8px rgba(4, 2, 22, 0.8), 0 0 46px rgba(108, 77, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.aic.is-pending .aic__fab::before { animation: aic-rotate 1.6s linear infinite; }
+
+.aic-online {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: $online;
+  border: 2px solid #120d3a;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
+  &::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: $online; opacity: 0; animation: aic-ping 2.4s ease-out infinite; }
+
+  &--fab { right: 3px; bottom: 3px; z-index: 4; }
+  &--inline { position: relative; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border: 0; vertical-align: 1px; &::after { inset: 0; } }
+}
+
+/* tooltip */
+.aic__tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  padding: 9px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font: 600 13px/1 $sans;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: $glass;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 28px rgba(4, 2, 22, 0.6), 0 0 22px rgba(108, 77, 255, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+  transform-origin: 90% 100%;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.4s $ease;
+}
+.aic__fab:hover ~ .aic__tip,
+.aic__fab:focus-visible ~ .aic__tip { opacity: 1; transform: none; }
+.aic.is-open .aic__tip { opacity: 0 !important; }
+
+/* ───────────── Avatar ───────────── */
+.aic-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--s);
+  height: var(--s);
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #6c4dff 0%, #3a2a96 55%, #1a1250 100%);
+
+  img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; user-select: none; }
+  b { font: 800 calc(var(--s) * 0.38) / 1 $serif; letter-spacing: -0.02em; color: #fff; }
+}
+
+/* ───────────── Chat window ───────────── */
+.aic__window {
+  --mx: 50%;
+  --my: 0%;
+
+  position: fixed;
+  right: var(--aic-edge);
+  bottom: calc(var(--aic-bottom) + var(--aic-size) + 14px + var(--aic-lift));
+  z-index: 91;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(384px, calc(100vw - 32px));
+  height: min(560px, calc(100vh - var(--aic-bottom) - var(--aic-size) - 14px - var(--aic-lift) - 96px));
+  height: min(560px, calc(100dvh - var(--aic-bottom) - var(--aic-size) - 14px - var(--aic-lift) - 96px));
+  min-height: 300px;
+  border-radius: 26px;
+  background: $glass;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 40px 80px -20px rgba(4, 2, 22, 0.9), 0 12px 30px rgba(4, 2, 22, 0.5), 0 0 50px rgba(108, 77, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+  // grows out of the icon
+  transform-origin: calc(100% - (var(--aic-size) * 1.5 + var(--aic-gap))) 100%;
+  transform: scale(0.2);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.6s $ease, opacity 0.3s ease, bottom 0.6s $ease, visibility 0s linear 0.6s;
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { background: rgba(14, 10, 44, 0.97); }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(300px circle at var(--mx) var(--my), rgba(190, 170, 255, 0.16), transparent 62%);
+    pointer-events: none;
+  }
+  &::after {
+    @include ring;
+    z-index: 5;
+    background: conic-gradient(from calc(var(--mx) * 3.6), rgba(255, 255, 255, 0.85), rgba(185, 166, 255, 0.28) 28%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 160, 210, 0.55) 78%, rgba(255, 255, 255, 0.85));
+  }
+}
+.aic.is-open .aic__window { transform: none; opacity: 1; visibility: visible; transition: transform 0.65s $ease, opacity 0.35s ease, bottom 0.6s $ease, visibility 0s; }
+
+/* header */
+.aic-head {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 14px;
+
+  &::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.26), rgba(165, 139, 255, 0.12) 60%, transparent); }
+
+  &__face {
+    position: relative;
+    flex: 0 0 auto;
+    display: grid;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(165, 139, 255, 0.45), 0 0 22px rgba(108, 77, 255, 0.5);
+    .aic-online { right: -1px; bottom: -1px; width: 12px; height: 12px; }
+  }
+  &__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    strong { font: 800 19px/1.1 $serif; letter-spacing: -0.01em; color: #fff; text-shadow: 0 2px 16px rgba(120, 95, 255, 0.5); }
+    span { font: 500 12.5px/1.3 $sans; color: rgba(238, 232, 255, 0.72); }
+  }
+}
+
+.aic-icon-btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  color: rgba(238, 232, 255, 0.85);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transition: transform 0.35s $ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  &:hover { transform: rotate(90deg); color: #231a6e; background: $btn-fill; border-color: #fff; box-shadow: 0 8px 20px rgba(4, 2, 22, 0.5), 0 0 20px rgba(200, 180, 255, 0.55); }
+  &:active { transform: rotate(90deg) scale(0.9); }
+  &:focus-visible { outline: 2px solid $purple-lt; outline-offset: 2px; }
+}
+
+/* conversation */
+.aic-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(165, 139, 255, 0.4) transparent;
+
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-thumb { background: rgba(165, 139, 255, 0.35); border-radius: 6px; }
+}
+
+.aic-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  animation: aic-rise 0.45s $ease both;
+
+  &__face { margin-bottom: 2px; box-shadow: 0 0 0 1.5px rgba(165, 139, 255, 0.4); }
+
+  &__bubble {
+    min-width: 0;
+    max-width: 82%;
+    padding: 11px 14px;
+    border-radius: 18px;
+    font: 400 14.5px/1.5 $sans;
+    overflow-wrap: anywhere;
+
+    p { margin: 0; }
+    p + p, p + ul, p + ol, ul + p, ol + p { margin-top: 8px; }
+    ul, ol { margin: 0; padding-left: 20px; li { margin: 3px 0; } li::marker { color: $purple-lt; } }
+    strong { font-weight: 700; color: #fff; }
+    code { padding: 1px 6px; border-radius: 6px; font: 500 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(255, 255, 255, 0.1); }
+  }
+
+  // assistant: dark glass bubble
+  &--bot &__bubble {
+    color: rgba(244, 240, 255, 0.95);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom-left-radius: 6px;
+  }
+
+  // visitor: solid violet bubble
+  &--user { justify-content: flex-end; }
+  &--user &__bubble {
+    color: #fff;
+    background: rgba(108, 77, 255, 0.82);
+    border: 1px solid rgba(190, 170, 255, 0.5);
+    border-bottom-right-radius: 6px;
+    box-shadow: 0 8px 22px rgba(60, 40, 170, 0.35);
+  }
+
+  &.is-error &__bubble { border-color: rgba(255, 150, 190, 0.5); background: rgba(255, 120, 170, 0.09); }
+
+  &__retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font: 700 12px/1 $sans;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    cursor: pointer;
+    transition: transform 0.3s $ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    &:hover { transform: translateY(-2px); color: #231a6e; background: $btn-fill; box-shadow: 0 8px 20px rgba(4, 2, 22, 0.5), 0 0 18px rgba(200, 180, 255, 0.5); }
+    &:focus-visible { outline: 2px solid $purple-lt; outline-offset: 2px; }
+  }
+}
+
+.aic-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 16px !important;
+  i { width: 7px; height: 7px; border-radius: 50%; background: $purple-lt; animation: aic-dot 1.2s ease-in-out infinite; &:nth-child(2) { animation-delay: 0.16s; } &:nth-child(3) { animation-delay: 0.32s; } }
+}
+
+/* suggestion chips */
+.aic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-left: 36px; // lines up with the bubble, not the avatar
+
+  button {
+    padding: 9px 14px;
+    border-radius: 999px;
+    font: 600 13px/1.2 $sans;
+    text-align: left;
+    color: #fff;
+    background: rgba(10, 7, 35, 0.55);
+    border: 1px solid rgba(165, 139, 255, 0.4);
+    cursor: pointer;
+    animation: aic-rise 0.5s $ease both;
+    animation-delay: calc(0.25s + var(--k) * 80ms);
+    transition: transform 0.3s $ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    &:hover:not(:disabled) { transform: translateY(-2px); color: #231a6e; background: $btn-fill; border-color: #fff; box-shadow: 0 8px 20px rgba(4, 2, 22, 0.5), 0 0 20px rgba(200, 180, 255, 0.55); }
+    &:active:not(:disabled) { transform: scale(0.96); }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+    &:focus-visible { outline: 2px solid $purple-lt; outline-offset: 2px; }
+  }
+}
+
+/* input */
+.aic-input {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 8px 14px 14px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 24px;
+  background: rgba(10, 7, 35, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:focus-within { border-color: rgba(165, 139, 255, 0.75); box-shadow: 0 0 0 3px rgba(108, 77, 255, 0.22), 0 0 26px rgba(108, 77, 255, 0.3); }
+
+  textarea {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-height: 112px;
+    margin: 0;
+    padding: 9px 0;
+    resize: none;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #fff;
+    font: 400 14.5px/1.45 $sans;
+    scrollbar-width: none;
+    &::placeholder { color: rgba(220, 210, 255, 0.5); }
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  &__send {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    color: #231a6e;
+    background: $btn-fill;
+    box-shadow: 0 8px 20px rgba(4, 2, 22, 0.5), 0 0 18px rgba(200, 180, 255, 0.45), inset 0 1px 0 #fff;
+    cursor: pointer;
+    transition: transform 0.35s $ease, box-shadow 0.3s ease, opacity 0.25s ease, filter 0.25s ease;
+    svg { transition: transform 0.35s $ease; }
+    &:hover:not(:disabled) { transform: translateY(-2px) scale(1.06); box-shadow: 0 12px 26px rgba(4, 2, 22, 0.55), 0 0 30px rgba(200, 180, 255, 0.75), inset 0 1px 0 #fff; svg { transform: translateY(-2px); } }
+    &:active:not(:disabled) { transform: scale(0.9); }
+    &:disabled { opacity: 0.35; filter: saturate(0.4); cursor: not-allowed; box-shadow: none; }
+    &:focus-visible { outline: 2px solid $purple-lt; outline-offset: 3px; }
+  }
+}
+
+/* ───────────── Mobile: matches the music icon's smaller size ───────────── */
+@media (max-width: 560px) {
+  .aic { --aic-size: 48px; --aic-gap: 10px; --aic-edge: 16px; }
+  .aic__window { width: calc(100vw - 32px); border-radius: 22px; }
+  .aic-head { padding: 14px 14px 12px; }
+  .aic-body { padding: 14px 14px 6px; }
+  .aic-msg__bubble { max-width: 86%; }
+  .aic-input { margin: 6px 12px 12px; }
+  .aic-input textarea { font-size: 16px; } // stops iOS zooming into the field
+  .aic__tip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aic, .aic *, .aic *::before, .aic *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .aic__fab-glow { animation: none !important; opacity: 0.7; }
+  .aic-typing i { animation: aic-dot 1.2s ease-in-out infinite !important; animation-duration: 1.2s !important; animation-iteration-count: infinite !important; }
+}

@@ -1,5 +1,6 @@
 
 import About from "./components/About/About";
+import AIChat from "./components/AIChat.jsx/AIChat";
 import Contact from "./components/Contact/Contact";
 import Education from "./components/Education/Education";
 import Experience from "./components/Experience/Experience";
@@ -19,7 +20,7 @@ import { useEffect } from "react";
 function App() {
 
  useEffect(() => {
-    sendChatMessage("Tell me about Moodify")
+    sendChatMessage("Where has Divyanshu worked professionally?")
       .then(data => console.log(data))
       .catch(error => console.error(error));
   }, []);
@@ -30,6 +31,7 @@ function App() {
       <Navbar/>
       <SakuraRain/>
       <MusicPlayer/>
+      <AIChat/>
       <GlobalBackground/>
       <Hero />
       <About />
