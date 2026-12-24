@@ -9,7 +9,7 @@ const EXPERIENCES = [
     company: "PWLeapX",
     role: "Product Designer Intern",
     type: "Internship",
-    duration: "8–9 Months",
+    duration: "9 Months",
     department: "Product Design",
     tools: ["Figma", "UX Research", "Wireframing", "Prototyping"],
     projects: [

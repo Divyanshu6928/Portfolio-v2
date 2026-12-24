@@ -10,6 +10,7 @@ import Navbar from "./components/navbar/Navbar";
 import Project from "./components/Projects/Project";
 import GlobalBackground from "./components/shared/GlobalBackground/GlobalBackground";
 import SakuraRain from "./components/shared/SakuraRain/SakuraRain";
+import SmoothScroll from "./components/shared/SmoothScroll";
 import Skills from "./components/Skills/Skills";
 import "./global/styles/global.scss";
 
@@ -17,7 +18,7 @@ function App() {
 
   return (
     <>
-
+      <SmoothScroll lerp={0.05}/>
       <Navbar/>
       <SakuraRain/>
       <MusicPlayer/>
