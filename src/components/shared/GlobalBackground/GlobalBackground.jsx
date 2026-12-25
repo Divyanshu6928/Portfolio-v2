@@ -6,10 +6,16 @@ import "./globalbackground.scss";
  * cursor-reactive dot grid. Sections (About, Skills, ...) are transparent and sit
  * on top of it, so there is no per-section background to break or leave a seam.
  *
+ * On phones (<= 768px wide) it is just a plain solid color: no dots, no glows, and the
+ * canvas isn't even running, which also saves battery.
+ *
  * Mount it once, first, in your App:
  *   <GlobalBackground />
  *   <Hero /> <About /> <Skills /> ...
  */
+// keep in sync with the media query in globalbackground.scss
+const PHONE_QUERY = "(max-width: 768px)";
+
 export default function GlobalBackground() {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
@@ -85,25 +91,45 @@ export default function GlobalBackground() {
     const onLeave = () => { strengthTarget = 0; };
     const onDown = (e) => { ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() }); };
 
-    resize();
-    onScroll();
-    window.addEventListener("resize", resize);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    let running = false;
 
-    if (!reduce) {
-      window.addEventListener("pointermove", onMove, { passive: true });
-      window.addEventListener("pointerdown", onDown, { passive: true });
-      document.documentElement.addEventListener("pointerleave", onLeave);
-      raf = requestAnimationFrame(loop);
-    }
+    const start = () => {
+      if (running) return;
+      running = true;
+      resize();
+      onScroll();
+      window.addEventListener("resize", resize);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      if (!reduce) {
+        window.addEventListener("pointermove", onMove, { passive: true });
+        window.addEventListener("pointerdown", onDown, { passive: true });
+        document.documentElement.addEventListener("pointerleave", onLeave);
+        raf = requestAnimationFrame(loop);
+      }
+    };
 
-    return () => {
+    const stop = () => {
+      if (!running) return;
+      running = false;
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       document.documentElement.removeEventListener("pointerleave", onLeave);
+      ctx.clearRect(0, 0, w, h);
+      ripples.length = 0;
+    };
+
+    // phones get the plain color; tablets / desktops get the full background
+    const phone = window.matchMedia(PHONE_QUERY);
+    const sync = () => (phone.matches ? stop() : start());
+    sync();
+    phone.addEventListener("change", sync);
+
+    return () => {
+      phone.removeEventListener("change", sync);
+      stop();
     };
   }, []);
 
